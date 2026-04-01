@@ -1,0 +1,400 @@
+/* --- БАЗОВІ СТИЛІ ТА ПАЛІТРА --- */
+:root {
+    --bg-white: #ffffff;
+    --bg-light-gray: #f5f5f7; 
+    --text-dark: #1d1d1f; 
+    --text-gray: #86868b; 
+    
+    /* Колір кнопки та тепер колір шапки (насичений блакитний) */
+    --accent-color: #007bff; 
+    --accent-hover: #0056b3;
+    --header-text: #ffffff; 
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-white);
+    overflow-x: hidden; /* Запобігає появі горизонтальної прокрутки */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Контейнер на всю ширину для каруселі */
+.container-fluid {
+    width: 100%;
+    padding: 0; 
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* --- АНІМАЦІЇ --- */
+.animate-fade-in {
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ШАПКА ТА МЕНЮ (Ефект Liquid Glass у кольорі кнопки) --- */
+.header {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    
+    /* Насичений блакитний фон (як кнопка) з напівпрозорістю для скла */
+    background: rgba(0, 123, 255, 0.85); 
+    
+    /* Ефект розмиття фону (основа скла) */
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    
+    /* Прямі кути */
+    border-radius: 0;
+    
+    /* Складний ефект рідкого скла: внутрішня грань та біле підсвічування */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Тонка верхня грань */
+    box-shadow: 
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.1), /* Внутрішня нижня грань */
+        0 10px 30px rgba(255, 255, 255, 0.15); /* Зовнішнє м'яке біле підсвічування */
+    
+    padding: 15px 40px;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+/* ЛОГОТИП: Строгий, без світіння */
+.logo {
+    font-family: "Arial Black", Impact, "Segoe UI Black", sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffffff; 
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none; 
+    transition: opacity 0.3s ease;
+}
+
+.logo:hover {
+    opacity: 0.8; 
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.nav-link {
+    color: var(--header-text); 
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: inline-block;
+}
+
+.nav-link:hover {
+    transform: scale(1.15); 
+    /* Біле підсвічування при наведенні для посилання (контрастно на блакитному) */
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.8); 
+    color: var(--header-text); 
+}
+
+/* --- ГОЛОВНИЙ БАНЕР --- */
+.hero {
+    height: 100vh; 
+    min-height: 600px;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    padding-top: 70px;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 3.5em;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    color: #e0e0e0;
+}
+
+/* --- СЕКЦІЇ --- */
+.section {
+    padding: 100px 0;
+}
+
+.bg-light {
+    background-color: var(--bg-light-gray);
+}
+
+h2 {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+.section-subtitle {
+    font-size: 1.2em;
+    color: var(--text-gray);
+}
+
+.grid-container {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: 1fr; 
+}
+
+.apple-card {
+    background: #ffffff; 
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.apple-card:hover {
+    transform: translateY(-10px); 
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12); 
+}
+
+/* --- КАРУСЕЛЬ ПРОЄКТІВ --- */
+.projects-carousel-container {
+    overflow: hidden;
+    width: 100%;
+    padding: 20px 0; 
+}
+
+.projects-track {
+    display: flex;
+    width: calc(350px * 12 + 30px * 12); 
+    animation: scrollProjects 25s linear infinite;
+    gap: 30px;
+}
+
+.projects-track:hover {
+    animation-play-state: paused;
+}
+
+.project-card {
+    flex: 0 0 350px; 
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.05); 
+}
+
+.project-info {
+    padding: 25px;
+    flex-grow: 1;
+}
+
+.project-info h3 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+}
+
+@keyframes scrollProjects {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-2280px); } 
+}
+
+/* --- СТАТИСТИКА --- */
+.stats-card .counter {
+    font-size: 3.5em;
+    color: var(--accent-color);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+/* --- ДОНАТИ --- */
+.donate-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.popular {
+    border: 2px solid var(--accent-color);
+}
+
+.badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-color);
+    color: #ffffff; /* Білий текст на блакитному фоні */
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- КНОПКИ --- */
+.btn {
+    display: inline-block;
+    border: none;
+    padding: 12px 25px; 
+    border-radius: 30px; 
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.w-100 {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: #ffffff; 
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--text-dark);
+    color: var(--text-dark);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+}
+
+.btn-secondary:hover {
+    background: var(--text-dark);
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* --- ФУТЕР --- */
+.footer {
+    background-color: var(--text-dark);
+    color: #ffffff;
+    padding: 60px 0 20px 0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer h3, .footer h4 {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: var(--text-gray);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+/* --- МЕДІАЗАПИТИ --- */
+@media (min-width: 768px) {
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        margin-bottom: 0;
+    }
+
+    .nav-menu {
+        flex-direction: row; 
+        margin-top: 0;
+        gap: 35px;
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    
+    .stats-row-top {
+        grid-template-columns: repeat(3, 1fr); 
+        margin-bottom: 30px;
+    }
+
+    .stats-row-bottom {
+        grid-template-columns: repeat(2, 1fr); 
+        width: 66%; 
+        margin: 0 auto;
+        justify-content: center;
+    }
+
+    .donate-grid {
+        grid-template-columns: repeat(3, 1fr); 
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
